@@ -1,0 +1,63 @@
+{
+  "layout": "flow",
+  "theme": "light",
+  "fps": 20,
+  "cycleSeconds": 18,
+  "durationSeconds": 18,
+  "note": "教学示意 · 非模型推理 · 动画时长不代表处理速度",
+  "id": "beta-cache",
+  "title": "先看清手形，再回头解码",
+  "subtitle": "β-cache 固定同一只手的形状，姿态仍会变化",
+  "phases": [
+    "暂存窗口",
+    "找到缓存",
+    "回解与复用"
+  ],
+  "items": [
+    {
+      "title": "先暂存",
+      "kicker": "当前窗口尚未达到条件",
+      "caption": "看不清时先保留窗口，继续向后寻找",
+      "visual": "queue",
+      "labels": [
+        "窗口 1",
+        "窗口 2",
+        "等待"
+      ],
+      "before": "无缓存",
+      "after": "暂存"
+    },
+    {
+      "title": "第一次合格",
+      "kicker": "严格满足 v > Tᵥ",
+      "caption": "只选第一个合格窗口的十维手形 β",
+      "visual": "branch",
+      "labels": [
+        "窗口 3",
+        "β",
+        "缓存"
+      ],
+      "before": "独立预测",
+      "after": "共享手形"
+    },
+    {
+      "title": "回解并复用",
+      "kicker": "按手、按视频独立",
+      "caption": "回解早期及选中窗口，再处理后续窗口",
+      "visual": "feedback",
+      "labels": [
+        "回解",
+        "复用",
+        "姿态可变"
+      ],
+      "before": "暂存片段",
+      "after": "一致手形"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RLHND v1 Appendix A.1 Algorithm 1 / Figure 5",
+      "url": "https://arxiv.org/html/2610.09455v1#A1.SS1"
+    }
+  ]
+}

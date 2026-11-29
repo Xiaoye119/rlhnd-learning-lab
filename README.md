@@ -1,6 +1,6 @@
 # RLHND 学习实验室
 
-以 RLHND 为主线的中文论文学习与分享项目：六个可运行的教学单元、五篇论文的数据管线精读，以及 HumanWAM-Goal 官方推理服务接入。
+以 RLHND 为主线的中文论文学习与分享项目：六个可运行的教学单元、三张动态机制图、五篇论文的数据管线精读，以及 HumanWAM-Goal 官方推理服务接入。
 
 [完整精读报告](report.md) · [35 分钟分享讲稿](分享讲稿.md) · [验收记录](notes/验收记录.md) · [来源与署名](ATTRIBUTION.md)
 
@@ -19,12 +19,25 @@
 | 分享讲稿.md | 约 35 分钟的讲解路线、现场操作与提问 |
 | serve_demo.py | 可选：本地网页服务与官方 GoalWAM HTTP 桥接；不包含模型 |
 | app/ | HTML、CSS、JS 和构建脚本 |
+| diagrams/ | 三张图的 PNG / GIF / MP4、可编辑 React / SVG 源码、内容 spec 与来源 |
 | tests/ | 机制边界与 HTTP 协议检查，另有明确标记的浏览器测试服务 |
 | notes/验收记录.md | 已检查的内容、来源版本和未完成的真实模型计算 |
 
 作者结果回放、构造数据计算和模型服务响应是三种不同的证据。页面会在所在位置说明类型。六个教学单元都有预期现象、运行按钮和可检查结果；调整参数会清空旧结果，避免把旧输出当作新输出。
 
 全文覆盖 RLHND v1、Movens-Zero v1、Ego2Robot v1、Qwen-RobotManip v2、Open-HumanWAM v3。详见报告首表。RLHND 是 arXiv **2610.09455**，另一篇 2610.41877 是 Movens-Zero。
+
+## 动态图解
+
+页面左侧选择 **05 动态图解**。每张 18 秒，可以暂停、拖动进度或点击关键帧，再跳到对应交互实验验证。三张 MP4 和静态封面已内嵌在 index.html，观看不需要安装渲染依赖。
+
+| 图 | 动态解释 | 分享文件 |
+|---|---|---|
+| 视频 → 训练样本 | 标签估计、下游清洗，切出当前输入与未来 16 步目标 | [PNG](diagrams/renders/ego-to-sample.png) · [GIF](diagrams/renders/ego-to-sample.gif) · [MP4](diagrams/renders/ego-to-sample.mp4) |
+| β-cache | 前期暂存、选首个合格窗口、回解与复用 | [PNG](diagrams/renders/beta-cache.png) · [GIF](diagrams/renders/beta-cache.gif) · [MP4](diagrams/renders/beta-cache.mp4) |
+| 未知 ≠ 零 | 改变未知位置的预测，对比正确屏蔽与错误补零 | [PNG](diagrams/renders/unknown-is-not-zero.png) · [GIF](diagrams/renders/unknown-is-not-zero.gif) · [MP4](diagrams/renders/unknown-is-not-zero.mp4) |
+
+这些图是教学示意，不是模型实测结果；阈值、缩略点数等构造值均标明。[来源与画面约定](diagrams/sources.md) · [编辑与复现](diagrams/README.md)。PNG / MP4 为 1080×1920，GIF 为 540×960，无声循环预览。使用 animated-explainer skill 制作，Remotion / React 依赖只用于修改后的重新渲染。
 
 ## 本地预览
 

@@ -1,0 +1,53 @@
+{
+  "id": "beta-cache",
+  "spec": "flow",
+  "theme": "light",
+  "node": "v24.12.0",
+  "platform": "win32",
+  "remotion": "4.0.547",
+  "outputs": {
+    "mp4": {
+      "file": "beta-cache.mp4",
+      "delivered": true,
+      "width": 1080,
+      "height": 1920,
+      "frames": 360,
+      "seconds": 18,
+      "fullyDecoded": true
+    },
+    "gif": {
+      "file": "beta-cache.gif",
+      "width": 540,
+      "height": 960,
+      "seconds": 18,
+      "loop": 0,
+      "loopExtensionVerified": true,
+      "decodedFrames": 270
+    },
+    "png": {
+      "file": "beta-cache.png",
+      "width": 1080,
+      "height": 1920,
+      "frame": 260,
+      "seconds": 13
+    }
+  },
+  "visualReview": {
+    "status": "reviewed",
+    "frames": [
+      0,
+      20,
+      120,
+      170,
+      260,
+      359
+    ],
+    "checks": [
+      "Chinese text and bounds",
+      "mechanism state and labels",
+      "held final state",
+      "fade reset at loop boundary"
+    ],
+    "independentReviewer": false
+  }
+}

@@ -1,0 +1,8 @@
+<section id="view-diagrams" class="view" hidden>
+<header class="hero"><div class="eyebrow">Animated explanations / 05</div><h1>让关键机制，<br><em>一步一步发生。</em></h1><p>三张动态图，解释标签从哪里来、什么时候可信，以及怎样进入训练。先预测画面会怎样变化，再播放或停在关键帧检查。</p><div class="badges"><span class="badge green">可暂停 · 可拖动 · 可下载</span><span class="badge">原创教学示意 · 非模型推理</span><span class="badge">每张 18 秒 · 无声</span></div></header>
+<div class="controls"><label>选择图解 <select id="diagram-select"><option value="ego-to-sample">01 · 视频怎样变成训练样本</option><option value="beta-cache">02 · 先看清手形，再回头解码</option><option value="unknown-is-not-zero">03 · 没有测到，不等于零</option></select></label></div>
+<div class="diagram-layout">
+<figure class="diagram-player"><video id="diagram-video" controls playsinline preload="metadata" aria-label="机制图解动画"></video><figcaption>构造画面与数值；动画时长不代表实际计算时间。播放器支持全屏查看。</figcaption></figure>
+<div class="diagram-notes"><h2 id="diagram-title"></h2><div class="expect"><strong>播放前想一想</strong><p id="diagram-question"></p></div><h3>停在关键帧</h3><div class="diagram-cues" id="diagram-cues"></div><h3>看什么</h3><p id="diagram-explanation"></p><p class="fine" id="diagram-boundary"></p><div class="runbar"><button id="diagram-experiment">去交互实验验证 →</button><a id="diagram-source" class="source" target="_blank" rel="noreferrer">对应原文 ↗</a></div><h3>用于你的分享</h3><p class="fine">PNG 保留完整结论，MP4 可清晰播放。GIF、内容说明和可编辑 React / SVG 源码在项目的 diagrams 目录。</p><div class="runbar"><button id="diagram-png">下载 PNG</button><button id="diagram-mp4">下载 MP4</button></div><p class="fine">使用 animated-explainer skill 制作；资料版本与完整边界见项目 diagrams/sources.md。</p></div>
+</div>
+</section>

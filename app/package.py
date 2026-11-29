@@ -6,10 +6,12 @@ ROOT = Path(__file__).resolve().parents[1]
 files = [ROOT / p for p in [
     "index.html", "report.md", "README.md", "分享讲稿.md", "serve_demo.py",
     "ATTRIBUTION.md", ".gitignore", ".gitattributes",
-    "notes/验收记录.md", "outputs/preview-home.png", "outputs/preview-lab.png"
+    "notes/验收记录.md", "outputs/preview-home.png", "outputs/preview-lab.png", "outputs/preview-diagrams.png"
 ]]
-for folder in ["assets", "app", "tests"]:
-    files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+for folder in ["assets", "app", "tests", "diagrams"]:
+    for directory, subdirs, names in (ROOT / folder).walk():
+        subdirs[:] = [d for d in subdirs if d not in ("__pycache__", "node_modules", "out")]
+        files.extend(directory / name for name in names if not name.endswith((".pyc", ".pyo")))
 out = ROOT / "outputs/RLHND-learning-kit.zip"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for path in files:

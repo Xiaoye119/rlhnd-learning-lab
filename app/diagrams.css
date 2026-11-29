@@ -1,0 +1,4 @@
+.diagram-layout{display:grid;grid-template-columns:minmax(320px,460px) minmax(280px,1fr);gap:32px;align-items:start;margin-top:24px}
+.diagram-player{margin:0}.diagram-player video{display:block;width:100%;aspect-ratio:9/16;background:#f5f3eb;border:1px solid var(--line);border-radius:14px}.diagram-player figcaption{font-size:12px;line-height:1.7;color:var(--muted);padding:12px 4px}
+.diagram-notes{padding:6px 0}.diagram-notes h2{margin:0 0 22px;font-size:26px;line-height:1.45}.diagram-notes h3{margin-top:28px}.diagram-notes p{line-height:1.85}.diagram-notes .expect p{margin:8px 0 0}.diagram-cues{display:flex;flex-wrap:wrap;gap:8px}.diagram-cues button{font-size:13px}
+@media(max-width:1000px){.diagram-layout{grid-template-columns:1fr}.diagram-player{width:min(100%,460px);margin:auto}.diagram-notes{max-width:720px}.diagram-notes h2{font-size:23px}}

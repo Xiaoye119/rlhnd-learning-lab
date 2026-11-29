@@ -16,3 +16,5 @@ __pycache__/
 !.env.example
 .DS_Store
 Thumbs.db
+node_modules/
+/diagrams/animated/out/

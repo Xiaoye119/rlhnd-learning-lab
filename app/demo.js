@@ -17,7 +17,7 @@ function clearCell(key, changed=false) {
 function setView(name) {
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!=='view-'+name);
   document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-current',el.dataset.view===name?'page':'false'));
-  videos.forEach(v=>v.pause()); window.scrollTo(0,0);
+  document.querySelectorAll('video').forEach(v=>v.pause()); window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('print-report').onclick=()=>window.print();

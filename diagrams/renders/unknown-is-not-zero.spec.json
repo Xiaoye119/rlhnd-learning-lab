@@ -1,0 +1,63 @@
+{
+  "layout": "flow",
+  "theme": "light",
+  "fps": 20,
+  "cycleSeconds": 18,
+  "durationSeconds": 18,
+  "note": "教学示意 · 非模型推理 · 动画时长不代表处理速度",
+  "id": "unknown-is-not-zero",
+  "title": "没有测到，不等于零",
+  "subtitle": "掩码决定哪些位置有资格参与这项监督",
+  "phases": [
+    "区分标签",
+    "改变未知预测",
+    "比较误差"
+  ],
+  "items": [
+    {
+      "title": "有测量才有标签",
+      "kicker": "OpenTouch 覆盖 205/778 顶点",
+      "caption": "测到零也有效；没有感测的位置是未知",
+      "visual": "filter",
+      "labels": [
+        "已测零",
+        "已测值",
+        "未知"
+      ],
+      "before": "不完整覆盖",
+      "after": "标签与掩码"
+    },
+    {
+      "title": "只改变未知预测",
+      "kicker": "六点缩略示例，单位 kPa",
+      "caption": "已测位置不动，未知预测从 1 变到 5",
+      "visual": "transform",
+      "labels": [
+        "固定",
+        "1 → 5",
+        "不监督"
+      ],
+      "before": "预测 1",
+      "after": "预测 5"
+    },
+    {
+      "title": "比较两种处理",
+      "kicker": "MAE 仅用于说明掩码",
+      "caption": "正确误差保持不变，错误补零会惩罚未知",
+      "visual": "branch",
+      "labels": [
+        "屏蔽",
+        "补零",
+        "误监督"
+      ],
+      "before": "有监督依据",
+      "after": "避免假标签"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RLHND v1 Appendix A.2 / Eq.11",
+      "url": "https://arxiv.org/html/2610.09455v1#A1.SS2"
+    }
+  ]
+}

@@ -27,4 +27,6 @@ HumanWAM-Goal 桥接依据 [HumanNet 官方输入协议](https://github.com/DAGr
 
 ## 权利范围
 
+新增三张动态图位于 diagrams/renders，基于本文引用的 RLHND v1 段落绘制，均为原创教学示意。制作使用 [animated-explainer skill](https://github.com/Xiaoye119/animated-explainer-skill)，固定提交 `3d9c2efd56bba0973718491bf2468ba94e4f9b04`；其 MIT 许可保留于 diagrams/animated/LICENSE。React、Remotion、FFmpeg 等保持各自许可，未将 node_modules、浏览器或 Microsoft YaHei 字体随仓库分发。机制来源和构造数值说明见 [diagrams/sources.md](diagrams/sources.md)。
+
 论文、原图、视频与相关研究结果的权利归各作者或原权利人所有。本仓库没有为第三方素材授予新的许可；进一步使用时应遵循原始来源的许可与要求。中文解读、构造数据、教学计算和展示代码为本项目整理。

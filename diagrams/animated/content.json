@@ -1,0 +1,63 @@
+{
+  "layout": "flow",
+  "theme": "light",
+  "fps": 20,
+  "cycleSeconds": 18,
+  "durationSeconds": 18,
+  "note": "教学示意 · 非模型推理 · 动画时长不代表处理速度",
+  "id": "ego-to-sample",
+  "title": "视频怎样变成训练样本",
+  "subtitle": "先生成标签，再切出「现在 → 未来」",
+  "phases": [
+    "估计标签",
+    "对齐清洗",
+    "打包样本"
+  ],
+  "items": [
+    {
+      "title": "离线标注",
+      "kicker": "已训练好的 RLHND",
+      "caption": "从第一视角视频估计人手和触觉标签",
+      "visual": "transform",
+      "labels": [
+        "RGB",
+        "关键点",
+        "触觉"
+      ],
+      "before": "原始视频",
+      "after": "估计标签"
+    },
+    {
+      "title": "对齐与清洗",
+      "kicker": "DPP 实验的下游处理",
+      "caption": "深度对齐、清理轨迹、重采样和掩码",
+      "visual": "align",
+      "labels": [
+        "深度",
+        "20 fps",
+        "掩码"
+      ],
+      "before": "原始轨迹",
+      "after": "可用轨迹"
+    },
+    {
+      "title": "切出训练样本",
+      "kicker": "未来 16 步 / 0.8 秒",
+      "caption": "当前观察配对未来位移，有效项参与训练",
+      "visual": "sample",
+      "labels": [
+        "当前",
+        "未来",
+        "监督"
+      ],
+      "before": "一条示范",
+      "after": "输入与目标"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RLHND v1 Appendix A.5 Training DPP",
+      "url": "https://arxiv.org/html/2610.09455v1#A1.SS5"
+    }
+  ]
+}
