@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="沿着一条第一视角人体示范，追踪原始字段、RLHND 标注、DPP 质检和策略训练样本。">
+  <meta name="theme-color" content="#102928">
+  <meta property="og:title" content="从第一视角视频到训练样本">
+  <meta property="og:description" content="从原始文件到动作窗口，逐步查看字段如何转换。">
+  <title>从第一视角视频到训练样本 · RLHND × DPP</title>
+  <style>
+    :root{color-scheme:light;--ink:#182f2e;--bg:#f7f7f1;--paper:#fff;--muted:#4d6260;--line:#c9d6d1;--dark:#102928;--mint:#c7efce;--accent:#16664e;--amber:#a14326;--mono:Consolas,'Cascadia Mono',monospace}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Segoe UI','Microsoft YaHei',system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b34f30;outline-offset:4px}button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}p{margin:0 0 .9em}h1,h2,h3{line-height:1.2;margin:0}h2{font-size:clamp(1.65rem,4vw,2.6rem)}h3{font-size:1.1rem}code,pre,.mono{font-family:var(--mono)}code{font-size:.9em;overflow-wrap:anywhere}.wrap{width:min(1190px,calc(100% - 52px));margin-inline:auto}.skip{position:fixed;top:12px;left:12px;z-index:2;background:white;padding:12px;transform:translateY(-160%)}.skip:focus{transform:none}
+    header{background:var(--dark);color:#f9fcf4}header a{color:var(--mint)}.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #3d5552;min-height:62px}.mast a{padding-block:10px}.mast span{font-weight:700;letter-spacing:.06em}.hero{display:grid;grid-template-columns:1.25fr minmax(285px,.75fr);gap:clamp(26px,6vw,90px);align-items:center;padding-block:56px 46px}.rubric{color:var(--mint);font-family:var(--mono);font-weight:700;letter-spacing:.06em;font-size:.95rem;margin-bottom:14px}.hero h1{font-size:clamp(2.3rem,5.55vw,5.2rem);letter-spacing:-.04em;margin-bottom:20px}.hero p{color:#d2e3db;max-width:38em}.hero .entry{display:inline-block;margin-top:8px;padding:9px 16px;color:var(--dark);background:var(--mint);font-weight:700;text-decoration:none;border-radius:6px}.entry:hover{background:white}.hero figure{margin:0;min-width:0}.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#061817;border:1px solid #4d6660;border-radius:8px}.hero figcaption{margin-top:9px;color:#c9ddd4;font-size:.86rem}.hero img{width:100%}
+    section{padding-block:48px;border-bottom:1px solid var(--line)}.intro{color:var(--muted);margin-top:14px;max-width:56em}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:28px 0 20px;list-style:none;padding:0}.flow li{position:relative;min-width:0}.flow li+li::before{content:'→';position:absolute;inset:34% auto auto -17px;color:var(--accent);font-weight:700}.flow button{display:block;width:100%;height:100%;min-height:90px;text-align:left;padding:10px 12px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px}.flow button span{display:block;font: .84rem/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:4px}.flow button:hover{border-color:var(--accent)}.flow button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}.flow button[aria-pressed=true] span{color:var(--mint)}
+    .inspector{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(15px,3.3vw,36px)}.inspector h3{font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 10px}.inspector p{color:var(--muted)}.pair{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:10px;margin-block:20px}.edge{font-size:1.35rem;align-self:center;text-align:center;color:var(--accent)}.file{min-width:0;background:#edf2ee;border-radius:7px;border:1px solid #e0e8e2;padding:13px 15px}.file.output{background:#e4f2e8;border-color:#c0daca}.file b{display:block;font-size:.9rem;color:var(--accent);margin-bottom:6px}.file pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.6;margin:.55rem 0 0}.file-name{font-weight:700;font-size:.95rem}.field-list{padding:0;margin:12px 0 0;list-style:none}.field-list li{display:grid;grid-template-columns:minmax(10em,1fr) 2fr;gap:12px;padding:9px 0;border-top:1px solid #e0e8e2}.field-list strong{font-weight:600}.origin{font-size:.86rem;margin-top:14px;color:var(--muted)}
+    .sample-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:25px;align-items:start}.workbench{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(15px,2.6vw,28px);min-width:0}.workbench h3{margin-bottom:12px}.workspace-note{color:var(--muted);font-size:.89rem}.range{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:12px 18px}.range input{min-width:100px;max-width:100%;flex:1;accent-color:var(--accent)}.range output{font-weight:700;min-width:6em}.tick-grid{display:grid;grid-template-columns:3.2em repeat(16,minmax(0,1fr));gap:3px;align-items:center;font-size:.79rem}.tick-grid span:not(.row-name){text-align:center;font-family:var(--mono)}.tick{background:#d2ead9;color:#174c37;border-radius:3px;min-height:25px}.tick.bad{background:#f4ddd3;color:#88371d}.row-name{font-weight:700}.counts{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0 6px}.counts strong{color:var(--accent);font-size:1.28rem}.panel{background:#142f2d;color:#e7f4ec;border-radius:10px;padding:18px;min-width:0}.panel h3{color:#fff}.panel pre{overflow:auto;max-height:300px;font: .81rem/1.55 var(--mono);white-space:pre;margin:12px 0}.panel button{border:1px solid #accdb6;border-radius:6px;background:var(--mint);color:var(--dark);font-weight:700;padding:8px 12px;min-height:44px}.panel button:hover{background:white}.panel p{color:#c5ded1;font-size:.88rem}.result{border-left:4px solid #7ab689;padding:12px 14px;margin-top:22px;background:#e5f0e7}.evidence{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.evidence article{border-top:2px solid var(--accent);padding:15px 3px 0;min-width:0}.evidence p{margin:10px 0;font-size:.92rem}.guidance{margin-top:22px}.guidance summary{cursor:pointer;font-weight:700;padding:9px 0}.guidance ul{padding-left:1.3em;margin-top:4px}.guidance li{margin-bottom:6px}footer{padding-block:22px 34px;color:var(--muted);font-size:.9rem}
+    @media(max-width:840px){.hero{grid-template-columns:1fr 1fr;gap:24px}.flow{gap:13px}.flow li+li::before{left:-13px}.flow button{padding:10px 8px}.evidence{grid-template-columns:1fr}.sample-layout{grid-template-columns:1fr}.hero h1{font-size:clamp(2.2rem,6vw,3.8rem)}}
+    @media(max-width:610px){.wrap{width:calc(100% - 32px)}.mast{font-size:.87rem}.hero{grid-template-columns:minmax(0,1fr);padding-block:29px 27px}.hero h1{font-size:clamp(2.05rem,10vw,3rem)}section{padding-block:31px}.flow{grid-template-columns:1fr 1fr;gap:10px}.flow button{min-height:55px}.flow li+li::before{display:none}.pair{grid-template-columns:minmax(0,1fr);gap:5px}.edge{line-height:1;transform:rotate(90deg)}.field-list li{grid-template-columns:1fr;gap:1px}.tick-grid{grid-template-columns:2.25em repeat(16,minmax(0,1fr));gap:2px;font-size:.65rem}.tick{min-height:22px}.workbench .counts{display:block}.counts div+div{margin-top:6px}}
+    .video-switch{display:flex;gap:8px;margin-bottom:9px}.video-switch button{min-height:44px;padding:5px 11px;border:1px solid #6d8a81;border-radius:5px;background:transparent;color:#f9fcf4}.video-switch button[aria-pressed=true],.video-switch button:hover{background:var(--mint);color:var(--dark)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap mast"><span>RLHND × DPP</span><a href="#sources">论文与源码</a></div>
+    <div class="wrap hero">
+      <div>
+        <div class="rubric">第一视角数据管线</div>
+        <h1>从第一视角视频<br>到训练样本</h1>
+        <p>RLHND 从视频估计手的三维运动和接触。DPP 将手、物体与相机数据对齐，给每个观察时刻配上未来 <strong>16 步</strong>的动作目标。</p>
+        <a class="entry" href="#trace">追踪一条示范</a>
+      </div>
+      <figure>
+        <div class="video-switch" aria-label="EgoDex 作者视频视图"><button type="button" data-video="original" aria-pressed="true">原始画面</button><button type="button" data-video="rlhnd_2d" aria-pressed="false">关键点叠加</button></div>
+        <video id="author-video" src="egodex1_original.mp4" poster="egodex1_original_poster.jpg" controls muted playsinline preload="metadata" aria-label="RLHND 作者发布的 EgoDex 原始画面"></video>
+        <figcaption>EgoDex 作者示例 · 切换前后画面观察手部关键点。下方“抓盒子”使用构造数据演示样本打包。</figcaption>
+      </figure>
+    </div>
+  </header>
+  <main id="main">
+    <section id="trace">
+      <div class="wrap">
+        <h2>一条示范怎样变成训练记录</h2>
+        <p class="intro">跟踪示例 <code>episode_0142</code>。下方文件名和数值是示例约定。路径和字段用于说明数据如何传递，论文公布的处理规则标在对应步骤。</p>
+        <ol class="flow" aria-label="数据处理步骤">
+          <li><button type="button" data-stage="0" aria-pressed="true" aria-controls="inspector"><strong>采集</strong><span>视频 + 标定</span></button></li>
+          <li><button type="button" data-stage="1" aria-pressed="false" aria-controls="inspector"><strong>提取标签</strong><span>手点 + 物体点</span></button></li>
+          <li><button type="button" data-stage="2" aria-pressed="false" aria-controls="inspector"><strong>对齐与质检</strong><span>轨迹 + 掩码</span></button></li>
+          <li><button type="button" data-stage="3" aria-pressed="false" aria-controls="inspector"><strong>切出样本</strong><span>当前 + 未来</span></button></li>
+          <li><button type="button" data-stage="4" aria-pressed="false" aria-controls="inspector"><strong>进入训练</strong><span>条件 + 监督</span></button></li>
+        </ol>
+        <article class="inspector" id="inspector" aria-live="polite">
+          <h3 id="stage-title"></h3><p id="stage-detail"></p>
+          <div class="pair">
+            <div class="file"><b>读取</b><div class="file-name mono" id="input-name"></div><pre id="input-data"></pre></div>
+            <div class="edge" aria-hidden="true">→</div>
+            <div class="file output"><b>得到</b><div class="file-name mono" id="output-name"></div><pre id="output-data"></pre></div>
+          </div>
+          <ul class="field-list" id="field-list"></ul><div class="origin"><a id="stage-source">论文依据</a></div>
+        </article>
+        <noscript>启用 JavaScript 可以逐步展开字段和下载示例样本。</noscript>
+      </div>
+    </section>
+    <section id="sample">
+      <div class="wrap">
+        <h2>右手被挡住后，哪些动作还能训练？</h2>
+        <p class="intro">沿用同一条示范，在当前帧 <code>t=40</code> 切出第 41–56 帧。拖动滑块，改变右手从哪一步开始无效。</p>
+        <div class="sample-layout">
+          <div class="workbench">
+            <h3>未来 16 步 · 左右手分别判断</h3>
+            <label for="occlusion">右手开始无效的未来步</label>
+            <div class="range"><input id="occlusion" type="range" min="1" max="17" value="5" step="1"><output id="occlusion-value" for="occlusion"></output></div>
+            <div class="tick-grid" id="timeline" role="img" aria-label="未来步的左右手有效性"></div>
+            <p class="workspace-note">✓ 参与动作监督　× 屏蔽该步该手的 21 个关键点</p>
+            <div class="counts" aria-live="polite"><div><strong id="right-count"></strong> 步右手有效</div><div><strong id="point-count"></strong> 个点位目标有效</div></div>
+            <p class="workspace-note">样本的动作张量仍为 <code>[16, 42, 3]</code>。固定相机示例取 <code>p(t+k) − p(t)</code>，实际打包器的差分基准未在附录写明。</p>
+          </div>
+          <div class="panel">
+            <h3>样本字段预览</h3>
+            <pre id="sample-json" tabindex="0" aria-label="示例训练样本字段"></pre>
+            <p><code>valid_hand</code> 顺序为左、右。无效动作填零占位，由掩码排除监督。下载含完整动作数组、掩码和示例观察字段。</p>
+            <button type="button" id="download">下载示例 JSON</button>
+          </div>
+        </div>
+        <p class="result">真机对照固定数据配比、训练方式和接触标签，人体关键点由 HaWoR 换成 RLHND 后，六个任务的平均成功率从 <strong>80.8% 提升到 87.5%</strong>。 <a href="https://arxiv.org/html/2610.09455v1#S4.SS3">RLHND 表 4</a></p>
+      </div>
+    </section>
+    <section id="sources">
+      <div class="wrap">
+        <h2>工程依据与复现边界</h2>
+        <div class="evidence">
+          <article><h3>RLHND 论文实验</h3><p>附录 A.5 给出双目对齐、重采样、标签与损失。官方仓库提供视频和项目页，尚未找到模型权重或实验打包器。</p><a href="https://arxiv.org/html/2610.09455v1#A1.SS5">实验细节</a> · <a href="https://github.com/seungjun-moon/rlhnd">官方仓库</a></article>
+          <article><h3>VITRA 公开的样本加载器</h3><p>DPP 原论文使用其预训练语料。VITRA 自己的加载器读取每手 <code>kept_frames</code>，把世界系轨迹变换到当前相机系，输出左右手掩码，再展开到动作维。</p><a href="https://arxiv.org/html/2606.10614v2#S3.SS2">DPP 语料来源</a> · <a href="https://github.com/microsoft/VITRA/blob/b35517202b39d32a753fdd42014b2cc3c41fab58/vitra/datasets/human_dataset.py#L143-L305">窗口与动作源码</a> · <a href="https://github.com/microsoft/VITRA/blob/b35517202b39d32a753fdd42014b2cc3c41fab58/vitra/datasets/human_dataset.py#L861-L910">掩码展开源码</a></article>
+          <article><h3>HaWoR 公开的手部重建</h3><p>原版跟踪器的入口依次调用检测跟踪、手部运动估计、相机轨迹求解和缺失段补全。DPP 的双目尺度校正由实验管线另外处理。</p><a href="https://github.com/ThunderVVV/HaWoR/blob/66c7d4108d58a716deccd192cb7645170cdc7bd7/demo.py#L17-L37">HaWoR 运行入口</a></article>
+        </div>
+        <details class="guidance"><summary>复现 DPP 样本还需要确认哪些约定？</summary><ul><li>重复记录、尖峰和断裂各自的检测与处理规则。</li><li>锚点相机与每条示范原点的完整变换，位移差分基准，以及归一化常量。</li><li>顶点到关键点的接触权重表及接触标签的时间轴。</li></ul></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">视频来源为 RLHND 作者发布的 EgoDex 示例。<a href="https://seungjun-moon.github.io/rlhnd/">作者项目页</a> · <a href="https://github.com/Xiaoye119/rlhnd-learning-lab">学习项目源码</a></footer>
+  <script src="pipeline.js"></script>
+</body>
+</html>
