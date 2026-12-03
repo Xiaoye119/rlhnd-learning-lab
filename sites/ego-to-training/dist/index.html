@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="沿着一条第一视角人体示范，追踪原始字段、RLHND 标注、DPP 质检和策略训练样本。">
+  <meta name="description" content="沿着一条第一视角示范，看 RLHND 怎样标注、DPP 怎样将标签打包成训练样本，以及真机实验怎样验证标签的价值。">
   <meta name="theme-color" content="#102928">
   <meta property="og:title" content="从第一视角视频到训练样本">
   <meta property="og:description" content="从原始文件到动作窗口，逐步查看字段如何转换。">
@@ -28,7 +28,8 @@
       <div>
         <div class="rubric">第一视角数据管线</div>
         <h1>从第一视角视频<br>到训练样本</h1>
-        <p>RLHND 从视频估计手的三维运动和接触。DPP 将手、物体与相机数据对齐，给每个观察时刻配上未来 <strong>16 步</strong>的动作目标。</p>
+        <p><strong>一段人做事的视频，怎样变成机器人能学、学了有效的数据？</strong></p>
+        <p>RLHND 从视频估计手怎么动、哪里接触了物体。沿着一条「抓盒子」示范，可以看到这些标签怎样经过质检，变成 DPP 的训练样本。</p>
         <a class="entry" href="#trace">追踪一条示范</a>
       </div>
       <figure>
@@ -42,7 +43,7 @@
     <section id="trace">
       <div class="wrap">
         <h2>一条示范怎样变成训练记录</h2>
-        <p class="intro">跟踪示例 <code>episode_0142</code>。下方文件名和数值是示例约定。路径和字段用于说明数据如何传递，论文公布的处理规则标在对应步骤。</p>
+        <p class="intro">点开任一步，左边看读入什么，右边看产出什么。文件名和数值取自构造示例 <code>episode_0142</code>，处理规则附有论文链接。</p>
         <ol class="flow" aria-label="数据处理步骤">
           <li><button type="button" data-stage="0" aria-pressed="true" aria-controls="inspector"><strong>采集</strong><span>视频 + 标定</span></button></li>
           <li><button type="button" data-stage="1" aria-pressed="false" aria-controls="inspector"><strong>提取标签</strong><span>手点 + 物体点</span></button></li>
@@ -83,7 +84,10 @@
             <button type="button" id="download">下载示例 JSON</button>
           </div>
         </div>
-        <p class="result">真机对照固定数据配比、训练方式和接触标签，人体关键点由 HaWoR 换成 RLHND 后，六个任务的平均成功率从 <strong>80.8% 提升到 87.5%</strong>。 <a href="https://arxiv.org/html/2610.09455v1#S4.SS3">RLHND 表 4</a></p>
+        <div class="result">
+          <h3>换了关键点标签，机器人做得怎么样？</h3>
+          <p>RLHND 的真机对照使用同一批示范，固定训练方式和接触标签，只把人体关键点来源从 HaWoR 换成 RLHND。六个任务的平均成功率从 <strong>80.8% 提升到 87.5%</strong>。 <a href="https://arxiv.org/html/2610.09455v1#S4.SS3">RLHND 表 4</a></p>
+        </div>
       </div>
     </section>
     <section id="sources">
